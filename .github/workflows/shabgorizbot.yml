@@ -3,6 +3,7 @@ on:
   push:
     branches: [main, master]
     paths:
+      - 'ShabgorizBot.zip'
       - 'ShabgorizBot/**'
       - '.github/workflows/shabgorizbot.yml'
   workflow_dispatch:
@@ -11,6 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract Android project
+        run: |
+          mkdir -p ShabgorizBot
+          unzip -oq ShabgorizBot.zip -d ShabgorizBot
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
